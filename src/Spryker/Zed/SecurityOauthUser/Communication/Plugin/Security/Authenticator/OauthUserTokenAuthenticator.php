@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\SecurityOauthUser\Communication\Plugin\Security\Authenticator;
 
+use LogicException;
 use Spryker\Zed\Kernel\Communication\AbstractPlugin;
 use Spryker\Zed\SecurityOauthUser\SecurityOauthUserConfig;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -15,15 +16,28 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
-use Symfony\Component\Security\Guard\AuthenticatorInterface;
 
 /**
+ * @deprecated Symfony removed the Guard authentication component (`symfony/security-guard`) in 6.0, so this class
+ *   can no longer implement `Symfony\Component\Security\Guard\AuthenticatorInterface` without breaking autoloading
+ *   on Symfony 6+. It is kept only for projects still running Symfony 5.x with `symfony/security-guard` installed.
+ *
  * @method \Spryker\Zed\SecurityOauthUser\Communication\SecurityOauthUserCommunicationFactory getFactory()
  * @method \Spryker\Zed\SecurityOauthUser\SecurityOauthUserConfig getConfig()
  * @method \Spryker\Zed\SecurityOauthUser\Business\SecurityOauthUserFacadeInterface getFacade()
  */
-class OauthUserTokenAuthenticator extends AbstractPlugin implements AuthenticatorInterface
+class OauthUserTokenAuthenticator extends AbstractPlugin
 {
+    public function __construct()
+    {
+        if (!interface_exists('Symfony\Component\Security\Guard\AuthenticatorInterface')) {
+            throw new LogicException(sprintf(
+                '%s requires the removed Symfony "security-guard" component.',
+                static::class,
+            ));
+        }
+    }
+
     /**
      * {@inheritDoc}
      * - Creates a post authentication guard token for the given user.

@@ -75,8 +75,14 @@ class SecurityOauthUser implements SecurityOauthUserInterface
         return $this->userTransfer;
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getUserIdentifier(): string
     {
-        return $this->userTransfer->getUsernameOrFail();
+        $username = $this->userTransfer->getUsernameOrFail();
+        assert($username !== '');
+
+        return $username;
     }
 }

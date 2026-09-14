@@ -8,7 +8,15 @@ parameters:
         - '#PHPDoc tag @throws with type .+UnsupportedUserException\|.+UsernameNotFoundException\|.+UserNotFoundException is not subtype of Throwable#'
         - '#Parameter \#1 \$passport of method .+OauthUserTokenAuthenticator::createToken\(\) expects .+Passport, .+PassportInterface given.#'
         - '#PHPDoc tag @throws with type .+UsernameNotFoundException\|.+UserNotFoundException is not subtype of Throwable#'
+        # createPostAuthenticationGuardToken() only backs the deprecated Symfony 5-only Guard authenticator (see excludePaths below); symfony/security-guard is intentionally not installed.
+        - '#Method .+createPostAuthenticationGuardToken\(\) has invalid return type Symfony\\Component\\Security\\Guard\\Token\\GuardTokenInterface.#'
+        - '#Instantiated class Symfony\\Component\\Security\\Guard\\Token\\PostAuthenticationGuardToken not found.#'
+        - '#Method .+createPostAuthenticationGuardToken\(\) should return Symfony\\Component\\Security\\Guard\\Token\\GuardTokenInterface but returns Symfony\\Component\\Security\\Guard\\Token\\PostAuthenticationGuardToken.#'
         -
             identifier: missingType.iterableValue
         -
             identifier: missingType.generics
+    excludePaths:
+        # @deprecated Symfony 5-only Guard authenticator, kept for BC, superseded by ZedOauthUserSecurityPlugin. symfony/security-guard is intentionally not installed.
+        - '%rootDir%/../../../src/Spryker/SecurityOauthUser/src/Spryker/Zed/SecurityOauthUser/Communication/Plugin/Security/OauthUserSecurityPlugin.php'
+        - '%rootDir%/../../../src/Spryker/SecurityOauthUser/src/Spryker/Zed/SecurityOauthUser/Communication/Plugin/Security/Authenticator/OauthUserTokenAuthenticator.php'

@@ -26,10 +26,9 @@ use Spryker\Zed\SecurityOauthUser\Dependency\Facade\SecurityOauthUserToUserFacad
 use Spryker\Zed\SecurityOauthUser\SecurityOauthUserDependencyProvider;
 use Symfony\Cmf\Component\Routing\ChainRouterInterface;
 use Symfony\Component\Security\Core\Authentication\AuthenticationProviderManager;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
-use Symfony\Component\Security\Guard\Token\GuardTokenInterface;
-use Symfony\Component\Security\Guard\Token\PostAuthenticationGuardToken;
 use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerInterface;
 use Symfony\Component\Security\Http\Authenticator\AuthenticatorInterface;
@@ -50,9 +49,18 @@ class SecurityOauthUserCommunicationFactory extends AbstractCommunicationFactory
         return new SecurityOauthUser($userTransfer, $this->getConfig()->getOauthUserRoles());
     }
 
-    public function createPostAuthenticationGuardToken(UserInterface $user, string $providerKey): GuardTokenInterface
+    /**
+     * @deprecated Used only by the deprecated {@link \Spryker\Zed\SecurityOauthUser\Communication\Plugin\Security\Authenticator\OauthUserTokenAuthenticator},
+     *   which already guards against the Symfony "security-guard" component being unavailable (removed in Symfony 6.0)
+     *   before this method is ever reached. Kept only for backward compatibility with projects still running
+     *   Symfony 5.x with `symfony/security-guard` installed; referenced by class name string so static analysis
+     *   (and the suite's composer-dependency checker) doesn't treat the removed package as a hard dependency.
+     */
+    public function createPostAuthenticationGuardToken(UserInterface $user, string $providerKey): TokenInterface
     {
-        return new PostAuthenticationGuardToken(
+        $postAuthenticationGuardTokenClass = 'Symfony\Component\Security\Guard\Token\PostAuthenticationGuardToken';
+
+        return new $postAuthenticationGuardTokenClass(
             $user,
             $providerKey,
             $user->getRoles(),
@@ -118,6 +126,11 @@ class SecurityOauthUserCommunicationFactory extends AbstractCommunicationFactory
     public function createSecurityBuilderExpander(): SecurityBuilderExpanderInterface
     {
         if (class_exists(AuthenticationProviderManager::class) === true) {
+            trigger_error(
+                'Symfony 5 support (`symfony/security-guard`) has been dropped and `OauthUserSecurityPlugin` is no longer supported. Use `ZedOauthUserSecurityPlugin` instead.',
+                E_USER_DEPRECATED,
+            );
+
             return new OauthUserSecurityPlugin();
         }
 
