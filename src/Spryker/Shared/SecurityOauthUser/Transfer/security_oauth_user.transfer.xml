@@ -67,4 +67,9 @@
         <property name="isLogin" type="bool"/>
     </transfer>
 
+    <transfer name="MultiFactorAuthValidationResponse" strict="true">
+        <property name="isRequired" type="bool"/>
+        <property name="status" type="int"/>
+    </transfer>
+
 </transfers>
