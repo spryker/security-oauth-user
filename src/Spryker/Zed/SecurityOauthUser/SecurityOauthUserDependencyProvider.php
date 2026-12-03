@@ -123,6 +123,8 @@ class SecurityOauthUserDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SecurityOauthUserExtension\Dependency\Plugin\OauthUserClientStrategyPluginInterface>
      */
     protected function getOauthUserClientStrategyPlugins(): array
@@ -140,6 +142,8 @@ class SecurityOauthUserDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SecurityOauthUserExtension\Dependency\Plugin\OauthUserRestrictionPluginInterface>
      */
     protected function getOauthUserRestrictionPlugins(): array
@@ -157,6 +161,8 @@ class SecurityOauthUserDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SecurityOauthUserExtension\Dependency\Plugin\OauthUserAuthenticationStrategyPluginInterface>
      */
     protected function getOauthUserAuthenticationStrategyPlugins(): array
@@ -174,6 +180,8 @@ class SecurityOauthUserDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SecurityOauthUserExtension\Dependency\Plugin\OauthUserPostResolvePluginInterface>
      */
     protected function getOauthUserPostResolvePlugins(): array
@@ -200,6 +208,8 @@ class SecurityOauthUserDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\SecurityGuiExtension\Dependency\Plugin\AuthenticationHandlerPluginInterface>
      */
     protected function getUserAuthenticationHandlerPlugins(): array
