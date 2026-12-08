@@ -20,6 +20,8 @@ use Spryker\Zed\SecurityOauthUser\Business\Reader\ResourceOwnerReader;
 use Spryker\Zed\SecurityOauthUser\Business\Reader\ResourceOwnerReaderInterface;
 use Spryker\Zed\SecurityOauthUser\Business\Resolver\OauthUserResolver;
 use Spryker\Zed\SecurityOauthUser\Business\Resolver\OauthUserResolverInterface;
+use Spryker\Zed\SecurityOauthUser\Business\Resolver\OauthUserResourceOwnerResolver;
+use Spryker\Zed\SecurityOauthUser\Business\Resolver\OauthUserResourceOwnerResolverInterface;
 use Spryker\Zed\SecurityOauthUser\Business\Strategy\AuthenticationStrategyInterface;
 use Spryker\Zed\SecurityOauthUser\Business\Strategy\CreateUserAuthenticationStrategy;
 use Spryker\Zed\SecurityOauthUser\Business\Strategy\ExistingUserAuthenticationStrategy;
@@ -109,6 +111,14 @@ class SecurityOauthUserBusinessFactory extends AbstractBusinessFactory
             $this->getOauthUserAuthenticationStrategyPlugins(),
             $this->getOauthUserPostResolvePlugins(),
             $this->createAuthenticationStrategyExecutor(),
+        );
+    }
+
+    public function createOauthUserResourceOwnerResolver(): OauthUserResourceOwnerResolverInterface
+    {
+        return new OauthUserResourceOwnerResolver(
+            $this->createOauthUserResolver(),
+            $this->createOauthUserRestrictionChecker(),
         );
     }
 

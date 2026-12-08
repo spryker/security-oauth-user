@@ -37,6 +37,17 @@
         <property name="messages" type="Message[]" singular="message"/>
     </transfer>
 
+    <transfer name="OauthUserResolveRequest" strict="true">
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="OauthUserResolveResponse" strict="true">
+        <property name="user" type="User"/>
+        <property name="isSuccessful" type="bool"/>
+        <property name="isRestricted" type="bool"/>
+        <property name="messages" type="Message[]" singular="message"/>
+    </transfer>
+
     <transfer name="GroupCriteria">
         <property name="name" type="string"/>
     </transfer>
